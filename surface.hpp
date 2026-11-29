@@ -2,7 +2,7 @@
 #ifndef PUPPET_MATH_SURFACE
 #define PUPPET_MATH_SURFACE
 
-#include <Eigen/dense>
+#include <Eigen/Dense>
 #include <iostream>
 #include <tuple>
 

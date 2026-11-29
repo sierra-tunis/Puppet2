@@ -10,6 +10,9 @@
 
 class AnimationBase {
 
+
+
+
 	float elapsed_time_;
 	float playback_speed_;
 	bool looping_;
@@ -24,6 +27,27 @@ protected:
 
 
 public:
+
+/*
+        class AnimationBase_ptr{
+	        
+        AnimationBase* address_;
+
+        public:
+
+	        AnimationBase_ptr(AnimationBase* address):address_(address){}
+
+	        AnimationBase& operator*() const { return *address_; }
+            	  AnimationBase* operator->() const { return address_; }
+                AnimationBase* getPtr() {
+                  return address_;
+                }
+                operator AnimationBase*() {
+                  return getPtr();
+                }
+      
+        };
+*/
 	static constexpr char debug_path[] = DEBUG_PATH;
 	static std::string default_path;
 
@@ -92,7 +116,11 @@ public:
 	const Eigen::Vector<float, n_dofs>& getState() {
 		std::cerr << "illegal function call (not callable on AnimationBase)";
 	}*/
-
+/*
+	AnimationBase_ptr operator&() noexcept{
+		return AnimationBase_ptr(this);
+	}
+*/
 	AnimationBase(std::string fname) :
 		fname_(fname),elapsed_time_(0),
 		playback_speed_(1),
@@ -102,8 +130,12 @@ public:
 
 	}
 
-
 };
+/*
+bool operator==(AnimationBase* l, AnimationBase::AnimationBase_ptr r) noexcept {
+  return l == r.getPtr();
+}*/
+
 
 template<int n_dofs>
 class Animation : public AnimationBase {
@@ -112,6 +144,7 @@ class Animation : public AnimationBase {
 	Eigen::Vector<float, n_dofs> current_state_;
 
 public:
+
 	bool load() final override {
 		loaded_ = true;
 		animation_data_ = new StateSequence<n_dofs>();
@@ -235,7 +268,5 @@ public:
 	}
 
 };
-
-
 
 #endif // !PUPPET_ANIMATION

@@ -1,7 +1,7 @@
 #include "Dynamic3d.hpp"
 
-
-const char* Dynamic3d::vertex_code = "\n"
+template<>
+const char* Graphics<GameObject,Dynamic3dCache>::vertex_code = "\n"
 "#version 330 core\n"
 "layout (location = 0) in vec3 pos;\n"
 "layout (location = 1) in vec3 norm;\n"
@@ -24,7 +24,9 @@ const char* Dynamic3d::vertex_code = "\n"
 "   gl_Position = perspective *vec4(rel_position.x, rel_position.y, rel_position.z, 1.0);\n"
 "	texCoord = vt;\n"
 "}\0";
-const char* Dynamic3d::fragment_code = "#version 330 core\n"
+
+template<>
+const char* Graphics<GameObject,Dynamic3dCache>::fragment_code = "#version 330 core\n"
 "in vec2 texCoord;\n "
 "in vec3 position;\n"
 "in vec3 rel_position;\n"

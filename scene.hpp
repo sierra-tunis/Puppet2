@@ -3,8 +3,8 @@
 #ifndef PUPPET_SCENE
 #define PUPPET_SCENE
 
-#include <Eigen\Dense>
-#include <camera.h>
+#include <Eigen/Dense>
+#include "camera.h"
 struct Scene {
 
 	struct light {

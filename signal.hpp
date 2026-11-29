@@ -3,7 +3,7 @@
 #ifndef PUPPET_SIGNAL
 #define PUPPET_SIGNAL
 
-#include "Eigen/dense"
+#include "Eigen/Dense"
 
 class Signal_base {
 

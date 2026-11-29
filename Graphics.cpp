@@ -1,6 +1,5 @@
 #include "Graphics.hpp"
-
-#define STBI_MSC_SECURE_CRT
+#define sprintf_s sprintf
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 

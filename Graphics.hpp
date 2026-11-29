@@ -31,7 +31,7 @@ template <class Object, Cacher cache_T>
 class Graphics {
 */
 
-template <Identifiable Object, class ... data>
+template <Identifiable Object, class ... DataTypes>
 class Graphics : public GraphicsRaw<Object>{
 private:
 	int FBO_;
@@ -77,18 +77,18 @@ private:
 
 protected:
 
-	typedef std::tuple<data...> Cache;
+	typedef std::tuple<DataTypes...> Cache;
 
 	static inline Scene* scene_ = nullptr;
 	/*
 	struct DataCache {
-		std::tuple<data...> data;
-		DataCache(std::tuple<data...> data) :data(data) {};
+		std::tuple<DataTypes...> data;
+		DataCache(std::tuple<DataTypes...> data) :data(data) {};
 	};
 	
 
-	virtual std::tuple<data...> getTuple(Cache cache) const = 0;
-	virtual Cache getCache < std::tuple<data...> const = 0;
+	virtual std::tuple<DataTypes...> getTuple(Cache cache) const = 0;
+	virtual Cache getCache < std::tuple<DataTypes...> const = 0;
 	*/
 
 	static unsigned int compile_program() {
@@ -271,7 +271,7 @@ public:
 
 	template <class T, unsigned int gl_data_type_enum>
 	void finishScreenshot(std::vector<T>* img) {
-		img->reserve(screenshot_width_ * screenshot_height_ * 4); //4 buffers
+		img->resize(screenshot_width_ * screenshot_height_ * 4); //4 buffers
 		glBindFramebuffer(GL_READ_FRAMEBUFFER, static_cast<unsigned int>(FBO_));
 		glReadBuffer(GL_COLOR_ATTACHMENT0);
 		glReadPixels(0, 0, screenshot_width_, screenshot_height_, GL_RGBA, gl_data_type_enum,img->data());
@@ -287,7 +287,7 @@ public:
 	}
 
 
-	Graphics() :gl_id(static_cast<int>(Graphics<Object,data...>::compile_program())),FBO_(-1) {
+	Graphics() :gl_id(static_cast<int>(Graphics<Object,DataTypes...>::compile_program())),FBO_(-1) {
 		/*GLenum error = glGetError();
 		if (error != GL_NO_ERROR) {
 			printf("Error during Graphics creation: 0x%x\n", error);
@@ -296,10 +296,10 @@ public:
 
 };
 /*
-template <Identifiable Object, class...data>
-std::unordered_map<int, std::tuple<data...>> Graphics<Object, data...>::cached_data_ = std::unordered_map<int, std::tuple<data...>>();
-template <Identifiable Object, class...data>
-std::unordered_map<int, const Object*> Graphics<Object, data...>::draw_targets_ = std::unordered_map<int, const Object*>();
+template <Identifiable Object, class...DataTypes>
+std::unordered_map<int, std::tuple<DataTypes...>> Graphics<Object, DataTypes...>::cached_data_ = std::unordered_map<int, std::tuple<DataTypes...>>();
+template <Identifiable Object, class...DataTypes>
+std::unordered_map<int, const Object*> Graphics<Object, DataTypes...>::draw_targets_ = std::unordered_map<int, const Object*>();
 */
 //YOU CAN USE TEMPLATE ARGUMENTS IN OPENGL CODE BEFORE THEY COMPILE!!!
 

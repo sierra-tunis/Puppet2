@@ -3,7 +3,7 @@
 #ifndef PUPPET_MOTIONCONSTRAINT
 #define PUPPET_MOTIONCONSTRAINT
 
-#include <Eigen/dense>
+#include <Eigen/Dense>
 #include <string>
 #include <iostream>
 #include <unordered_set>

@@ -1,7 +1,7 @@
 #include "ZMapper.h"
 
-
-const char* ZMapper::vertex_code = "\n"
+template<>
+const char* Graphics<GameObject, ZmapperCache>::vertex_code = "\n"
 "#version 330 core\n"
 "layout (location = 0) in vec3 pos;\n"
 "layout (location = 1) in vec3 norm;\n"
@@ -23,7 +23,8 @@ const char* ZMapper::vertex_code = "\n"
 
 "}\0";
 
-const char* ZMapper::fragment_code = "#version 330 core\n"
+template<>
+const char* Graphics<GameObject, ZmapperCache>::fragment_code = "#version 330 core\n"
 "in vec4 Zdata;\n "
 
 "out vec4 FragColor;\n"

@@ -678,7 +678,15 @@ class UIIterator : public GameObject{
 		if (this_->target_iterator_ == this_->iterable_->begin()) {
 			this_->target_iterator_ = this_->iterable_->end();
 		} else {
-			this_->target_iterator_--;
+			//this_->target_iterator_--;
+			auto current = this_->target_iterator_;
+			auto next = this_->iterable_->begin();
+			next++;
+			this_->target_iterator_ == this_->iterable_->begin();
+			while(next != current){
+				next++;
+				this_->target_iterator_++;
+			}
 		}
 		if (this_->callback_on_change_ != nullptr) {
 			this_->callback_on_change_(prev_target, this_->getTarget(), this_->callback_input_);

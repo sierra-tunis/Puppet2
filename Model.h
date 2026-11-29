@@ -241,11 +241,11 @@ public:
 			}else if(line[0] == 'f') {
 				while (std::getline(ss, entries, ' ')) {
 					std::stringstream sub_ss(entries);
-					std::getline(sub_ss, value, '\/');
+					std::getline(sub_ss, value, '/');
 					OBJ_face_verts_.push_back(std::stof(value)-1);
-					std::getline(sub_ss, value, '\/');
+					std::getline(sub_ss, value, '/');
 					OBJ_face_tex_coords_.push_back(std::stof(value) - 1);
-					std::getline(sub_ss, value, '\/');
+					std::getline(sub_ss, value, '/');
 					OBJ_face_norms_.push_back(std::stof(value) - 1);
 				}
 			}

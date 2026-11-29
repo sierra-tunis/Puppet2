@@ -1,6 +1,7 @@
 #include "DebugGraphics.h"
 
-const char* HboxGraphics::vertex_code = "\n"
+template<>
+const char* Graphics<DebugCamera, unsigned int, int, long unsigned int, std::vector<float, std::allocator<float> >*>::vertex_code = "\n"
 "#version 330 core\n"
 "layout (location = 0) in vec3 pos;\n"
 "layout (location = 1) in vec3 color;\n"
@@ -16,7 +17,9 @@ const char* HboxGraphics::vertex_code = "\n"
 "	vert_color = color;\n"
 "   gl_Position = perspective * camera * model * vec4(pos.x, pos.y, pos.z, 1.0);\n"
 "}\0";
-const char* HboxGraphics::fragment_code = "#version 330 core\n"
+
+template<>
+const char* Graphics<DebugCamera, unsigned int, int, long unsigned int, std::vector<float, std::allocator<float> >*>::fragment_code = "#version 330 core\n"
 "in vec3 vert_color;\n "
 
 "out vec4 FragColor;\n"

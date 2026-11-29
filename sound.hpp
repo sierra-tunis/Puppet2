@@ -4,7 +4,7 @@
 #define PUPPET_SOUND
 #include<string>
 #define NOMINMAX
-#include<xaudio2.h>
+#include<miniaudio.h>
 
 #include "DebugPath.hpp"
 
@@ -20,17 +20,9 @@ class Sound {
 
 	float gain_;
 
-	DWORD filetype_;
-	
-	WAVEFORMATEXTENSIBLE wfx; 
-	XAUDIO2_BUFFER buffer_original;
-	XAUDIO2_BUFFER buffer;
-	
-	IXAudio2SourceVoice* pSourceVoice;
+	ma_sound* pSourceVoice;
 
-	static IXAudio2* pXAudio2;
-	static IXAudio2MasteringVoice* pMasterVoice;
-
+	static ma_engine* pXAudio2;
 
 	bool setGain_int16(float gain);
 
@@ -50,9 +42,7 @@ public:
 		path_(path),
 		fname_(fname),
 		is_loaded_(false),
-		is_playing_(false),
-		wfx{ 0 },
-		buffer{ 0 } {}
+		is_playing_(false){}
 
 	bool play();
 

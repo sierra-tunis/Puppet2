@@ -1,7 +1,7 @@
 #include "Default3d.h"
 
-
-const char* Default3d::vertex_code = "\n"
+template<>
+const char* Graphics<GameObject, Default3dCache>::vertex_code = "\n"
 "#version 330 core\n"
 "layout (location = 0) in vec3 pos;\n"
 "layout (location = 1) in vec3 norm;\n"
@@ -26,7 +26,8 @@ const char* Default3d::vertex_code = "\n"
 "	texCoord = vt;\n"
 "}\0";
 
-const char* Default3d::fragment_code = "#version 330 core\n"
+template<>
+const char* Graphics<GameObject, Default3dCache>::fragment_code = "#version 330 core\n"
 "in vec2 texCoord;\n "
 "in vec3 position;\n"
 "in vec3 rel_position;\n"

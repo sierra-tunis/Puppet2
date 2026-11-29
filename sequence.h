@@ -4,6 +4,7 @@
 #define PUPPET_SEQUENCE
 
 #include<Eigen/Dense>
+#include<fstream>
 
 using Eigen::seq;
 

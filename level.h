@@ -20,7 +20,7 @@
 using std::array;
 using std::vector;
 
-extern class DebugMenu;
+class DebugMenu;
 
 class Level : public GameObject {
 private:

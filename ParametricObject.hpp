@@ -12,14 +12,14 @@
 #ifndef PUPPET_PARAMETRICOBJECT
 #define PUPPET_PARAMETRICOBJECT
 
-template<int n_dofs>
+template<int N_dofs>
 class ParametricObject : public GameObject {
 
 private:
 
-	Eigen::Vector<float, n_dofs> clipboard_;
+	Eigen::Vector<float, N_dofs> clipboard_;
 
-	std::array<Slider*, n_dofs> debug_sliders_;
+	std::array<Slider*, N_dofs> debug_sliders_;
 	std::vector<int> dof_map_;
 	std::vector<std::string> pane_names_;
 	std::vector<Pane*> dof_panes_;
@@ -28,17 +28,17 @@ private:
 	std::vector<Button*> anim_buttons_;
 	UIIterator<AnimationBase> animation_iterator_;
 	bool edit_animation_mode_;
-	Animation<n_dofs>* edit_animation_;
+	Animation<N_dofs>* edit_animation_;
 
 	DynamicModel* dyn_model_;
 	int update_count_;
 	int update_freq_;
 
-	Eigen::Vector<float, n_dofs> state_;
+	Eigen::Vector<float, N_dofs> state_;
 
 	void refreshDebugSliders() {
 		if (debug_sliders_.size() != 0) {
-			for (int i = 0; i < n_dofs; i++) {
+			for (int i = 0; i < N_dofs; i++) {
 				if (debug_sliders_[i] != nullptr) {
 					debug_sliders_[i]->setCurrentValue(getState()(i));
 				}
@@ -48,8 +48,8 @@ private:
 
 	template<int index>
 	static void setDoFState(float angle, void* must_be_this) {//this could be streamlined (setState is called for each dof)
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
-		Eigen::Vector<float, n_dofs> state = this_->getState();
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
+		Eigen::Vector<float, N_dofs> state = this_->getState();
 		state(index) = angle;
 		if (this_->edit_animation_mode_ && this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->setFrame(state);
@@ -61,16 +61,16 @@ private:
 
 
 	void onStep() override {
-		Eigen::Vector<float, n_dofs> new_state;
+		Eigen::Vector<float, N_dofs> new_state;
 		if (edit_animation_mode_ && edit_animation_ != nullptr) { //set state using edit_frame cursor
-			new_state = edit_animation_->getFrame()(seq(1, n_dofs));
+			new_state = edit_animation_->getFrame()(seq(1, N_dofs));
 			setState(new_state);
 		}
 		/*else if (!edit_animation_mode_ && getActiveAnimation() != nullptr) {//set state using elapsed time
-			new_state = dynamic_cast<const Animation<n_dofs>*>(getActiveAnimation())->getState();
+			new_state = dynamic_cast<const Animation<N_dofs>*>(getActiveAnimation())->getState();
 		}
 		else {
-			new_state = Eigen::Vector<float, n_dofs>::Constant(0);
+			new_state = Eigen::Vector<float, N_dofs>::Constant(0);
 		}
 		setState(new_state);*/
 		if (update_count_ == update_freq_ && dyn_model_!=nullptr) {
@@ -88,7 +88,7 @@ private:
 
 	}
 
-	template<int index = n_dofs - 1>
+	template<int index = N_dofs - 1>
 	void setSliderCallbacks() {
 		if (debug_sliders_[index] != nullptr) {
 			debug_sliders_[index]->setSliderChangeCallback(&setDoFState<index>, this);
@@ -100,47 +100,47 @@ private:
 
 	
 	static void toggleEditMode(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		this_->edit_animation_mode_ = !this_->edit_animation_mode_;
 	}
 
 	static void setAnimation_static(AnimationBase* unused, AnimationBase* new_animation, void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 
 		//if debug menu is open
-		this_->edit_animation_ = static_cast<Animation<n_dofs>*>(new_animation);
+		this_->edit_animation_ = static_cast<Animation<N_dofs>*>(new_animation);
 	}
 
 	static void saveAnimation(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		this_->edit_animation_->saveAnimation();
 	}
 	static void newFrame(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		if (this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->newFrame();
 		}
 	}
 	static void nextFrame(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		if (this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->nextFrame();
 		}
 	}
 	static void prevFrame(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		if (this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->prevFrame();
 		}
 	}
 	static void setAnimationStart(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		if (this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->setAnimationStart();
 		}
 	}
 	static void interpolateFrame(void* must_be_this) {
-		ParametricObject<n_dofs>* this_ = static_cast<ParametricObject<n_dofs>*>(must_be_this);
+		ParametricObject<N_dofs>* this_ = static_cast<ParametricObject<N_dofs>*>(must_be_this);
 		if (this_->edit_animation_ != nullptr) {
 			this_->edit_animation_->interpolateCurrentFrame();
 		}
@@ -151,15 +151,15 @@ protected:
 
 	void update(GLFWwindow* window) override {
 		GameObject::update(window);
-		/*Eigen::Vector<float, n_dofs> new_state;
+		/*Eigen::Vector<float, N_dofs> new_state;
 		if (edit_animation_mode_ && edit_animation_ != nullptr) { //set state using edit_frame cursor
-			new_state = edit_animation_->getFrame()(seq(1, n_dofs));
+			new_state = edit_animation_->getFrame()(seq(1, N_dofs));
 		}
 		else if (!edit_animation_mode_ && getActiveAnimation() != nullptr) {//set state using elapsed time
-			new_state = dynamic_cast<const Animation<n_dofs>*>(getActiveAnimation())->getState();
+			new_state = dynamic_cast<const Animation<N_dofs>*>(getActiveAnimation())->getState();
 		}
 		else {
-			new_state = Eigen::Vector<float, n_dofs>::Zero();
+			new_state = Eigen::Vector<float, N_dofs>::Zero();
 		}
 		setState(new_state);
 		updateParameters();
@@ -184,12 +184,12 @@ protected:
 
 public:
 
-	static constexpr int n_dofs = n_dofs;
+	static constexpr int n_dofs = N_dofs;
 
 	ParametricObject(std::string name, const KeyStateCallback_base& key_state_callback_caller = InternalObject::no_key_state_callback, const ControllerStateCallback_base& controller_state_callback_caller = InternalObject::no_controller_state_callback) :
 		GameObject(name, key_state_callback_caller, controller_state_callback_caller),
 		animation_iterator_(.3, .6),
-		state_(Eigen::Vector<float,n_dofs>::Zero()),
+		state_(Eigen::Vector<float,N_dofs>::Zero()),
 		slider_panes_(1.,1.,1.),
 		update_count_(0),
 		update_freq_(0){
@@ -391,10 +391,10 @@ public:
 		pane_names_ = pane_names;
 	}
 	void ZeroPose() {
-		setState(Eigen::Vector<float, n_dofs>::Zero());
+		setState(Eigen::Vector<float, N_dofs>::Zero());
 	}
 
-	const Eigen::Vector<float, n_dofs>& getState() const {
+	const Eigen::Vector<float, N_dofs>& getState() const {
 		return state_;
 	}
 
@@ -415,7 +415,7 @@ public:
 	}
 
 
-	void setState(Eigen::Vector<float, n_dofs> new_state) {
+	void setState(Eigen::Vector<float, N_dofs> new_state) {
 		state_ = new_state;
 		updateParameters();
 	}

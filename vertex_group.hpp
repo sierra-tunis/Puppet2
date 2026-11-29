@@ -5,7 +5,7 @@
 
 #include<vector>
 #include<string>
-#include<Eigen\Dense>
+#include<Eigen/Dense>
 
 class VertexGroup {
 
