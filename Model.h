@@ -204,6 +204,8 @@ public:
 		face_data_(faces),
 		face_norm_data_(face_norms),
 		face_tex_data_(face_tex),
+		n_verts_(verts.size()/3),
+		n_faces_(faces.size()/3),
 		fname_(""),
 		scale_(1.0){
 		//reassign_vtx();
@@ -319,12 +321,12 @@ public:
 	}
 
 
-	constexpr size_t vlen() const {
-		return n_verts_;
+	const size_t vlen() const {
+		return vert_data_.size()/3;
 	}
 
-	constexpr size_t flen() const {
-		return n_faces_;
+	const size_t flen() const {
+		return face_data_.size()/3;
 	}
 
 	void addVert(Eigen::Vector3f pos) {

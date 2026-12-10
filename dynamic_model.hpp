@@ -48,7 +48,8 @@ class DynamicModel : public Model {
 public:
 
 	DynamicModel():
-		Model(){
+		Model(),
+		root_tform_(nullptr){
 	}
 
 	DynamicModel(std::string model_fname, std::string vertex_groups_fname, bool force_shade_hard=true) :
@@ -59,7 +60,8 @@ public:
 	//Model(model_fname, path, force_shade_hard){
 	Model(),
 	model_fname_(model_fname),
-	vertex_groups_fname_(vertex_groups_fname){
+	vertex_groups_fname_(vertex_groups_fname),
+	root_tform_(nullptr){
 		Model raw_model(model_fname, path, force_shade_hard);
 
 		if (!shade_smooth_) {

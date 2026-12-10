@@ -321,6 +321,8 @@ public:
 		cam_clamp_(Eigen::Matrix4f::Identity()),
 		window_(window),
 		debug_target_(nullptr),
+		debug_scene_(nullptr),
+		game_cam_(nullptr),
 		target_iterator_(.3,.6),
 		level_iterator_(.3,.6),
 		debug_camera_(.1, 5000, 120, 1600, 800, 1.0,true),

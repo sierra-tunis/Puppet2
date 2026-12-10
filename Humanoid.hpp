@@ -389,6 +389,10 @@ public:
 		//setOverlayTexture(&brown_eyes);
 
 		edit_animation_mode_ = false;
+
+		for(int i = 0; i < n_dofs;i++){
+			debug_sliders_[i] = nullptr;
+		}
 	}
 
 
@@ -497,7 +501,11 @@ public:
 		setTexture(&skin_tone_2);
 
 		edit_animation_mode_ = false;
-
+		
+		
+		for(int i = 0; i < n_dofs;i++){
+			debug_sliders_[i] = nullptr;
+		}
 	}
 	/*
 	Humanoid() :

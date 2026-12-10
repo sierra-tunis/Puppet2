@@ -287,7 +287,7 @@ public:
 	}
 
 
-	Graphics() :gl_id(static_cast<int>(Graphics<Object,DataTypes...>::compile_program())),FBO_(-1) {
+	Graphics() :gl_id(static_cast<int>(Graphics<Object,DataTypes...>::compile_program())),FBO_(-1){
 		/*GLenum error = glGetError();
 		if (error != GL_NO_ERROR) {
 			printf("Error during Graphics creation: 0x%x\n", error);

@@ -231,8 +231,12 @@ public:
 		model_(nullptr),
 		texture_(nullptr),
 		overlay_texture_(nullptr),
+		active_animation_(nullptr),
 		active_hitbox_(true),
-		physics_on_(false){
+		physics_on_(false),
+		hitbox(nullptr),
+		position_display_(nullptr),
+		graphics_(nullptr){
 	}
 
 	~GameObject() {

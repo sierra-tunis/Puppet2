@@ -195,6 +195,10 @@ public:
 		update_freq_(0){
 
 		edit_animation_mode_ = false;
+
+		for(int i = 0; i < n_dofs; i++){
+			debug_sliders_[i] = nullptr;
+		}
 	}
 
 	/*

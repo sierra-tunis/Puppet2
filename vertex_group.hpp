@@ -37,7 +37,9 @@ private:
 
 public:
 
-	VertexGroup(std::string name) : name_(name) {
+	VertexGroup(std::string name) :
+	       	name_(name),
+       		tform_(nullptr){
 
 	}
 

@@ -70,15 +70,20 @@ private:
 	static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mod) {
 		//InternalObject* input_callback_ = static_cast<InternalObject*>(glfwGetWindowUserPointer(window));
 		callbackInput* input_members = static_cast<callbackInput*>(glfwGetWindowUserPointer(window));
+		auto key_members = input_members->key_;
 		switch (action) {
 		case GLFW_PRESS:
-			for (InternalObject* obj : input_members->key_) {
-				obj->onKeyPress(key);
+			for (InternalObject* obj : key_members) {
+				if(input_members->key_.contains(obj)){
+					obj->onKeyPress(key);
+				}
 			}
 			break;
 		case GLFW_RELEASE:
-			for (InternalObject* obj : input_members->key_) {
-				obj->onKeyRelease(key);
+			for (InternalObject* obj : key_members) {
+				if(input_members->key_.contains(obj)){
+					obj->onKeyRelease(key);
+				}
 			}
 			break;
 		case GLFW_REPEAT:
@@ -93,8 +98,11 @@ private:
 		ypos = static_cast<float>(ypos);
 		float dx = xpos - input_members->mouse_xpos_last_;
 		float dy = ypos - input_members->mouse_ypos_last_;
-		for (InternalObject* obj : input_members->mouse_) {
-			obj->onMouseMove(xpos,ypos,dx,dy);
+		auto mouse_members = input_members->mouse_;
+		for (InternalObject* obj : mouse_members) {
+			if(input_members->mouse_.contains(obj)){
+				obj->onMouseMove(xpos,ypos,dx,dy);
+			}
 		}
 		input_members->mouse_xpos_last_ = xpos;
 		input_members->mouse_ypos_last_ = ypos;
@@ -108,8 +116,11 @@ private:
 		//float dy = yscroll - input_members->mouse_yscroll_last_;
 		dx = static_cast<float>(dx);
 		dy = static_cast<float>(dy);
-		for (InternalObject* obj : input_members->mouse_) {
-			obj->onMouseScroll(dx, dy);
+		auto mouse_members = input_members->mouse_;
+		for (InternalObject* obj : mouse_members) {
+			if(input_members->mouse_.contains(obj)){
+				obj->onMouseScroll(dx, dy);
+			}
 		}
 	}
 
@@ -117,18 +128,23 @@ private:
 		//InternalObject* input_callback_ = static_cast<InternalObject*>(glfwGetWindowUserPointer(window));
 		callbackInput* input_members = static_cast<callbackInput*>(glfwGetWindowUserPointer(window));
 		std::pair<float, float> cursor_pos;
+		auto mouse_members = input_members->mouse_;
 		//std::unordered_set<InternalObject*> mouse_members = input_members->mouse_;//copy to avoid input members changing during execution
 		switch (action) {
 		case GLFW_PRESS:
 			cursor_pos = getCursorPosition(window);
-			for (InternalObject* obj : input_members->mouse_) {
-				obj->onMouseDown(button,cursor_pos.first,cursor_pos.second);
+			for (InternalObject* obj : mouse_members) {
+				if(input_members->mouse_.contains(obj)){
+					obj->onMouseDown(button,cursor_pos.first,cursor_pos.second);
+				}
 			}
 			break;
 		case GLFW_RELEASE:
 			cursor_pos = getCursorPosition(window);
-			for (InternalObject* obj : input_members->mouse_) {
-				obj->onMouseUp(button, cursor_pos.first, cursor_pos.second);
+			for (InternalObject* obj : mouse_members) {
+				if(input_members->mouse_.contains(obj)){
+					obj->onMouseUp(button, cursor_pos.first, cursor_pos.second);
+				}
 			}
 			break;
 		case GLFW_REPEAT:

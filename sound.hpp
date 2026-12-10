@@ -20,9 +20,9 @@ class Sound {
 
 	float gain_;
 
-	ma_sound* pSourceVoice;
+	ma_sound* sound_;
 
-	static ma_engine* pXAudio2;
+	static ma_engine mini_audio;
 
 	bool setGain_int16(float gain);
 
@@ -33,16 +33,17 @@ public:
 	static constexpr char debug_path[] = DEBUG_PATH;
 	static std::string default_path;
 
-	static void initialize();
+	static bool initialize();
 
-	Sound() :name_(""), fname_("default_constructor_noise.wav"),is_loaded_(false),is_playing_(false) {};
+	Sound() :name_(""), fname_("default_constructor_noise.wav"),path_(""),sound_(nullptr),is_loaded_(false),is_playing_(false) {};
 
 	Sound(std::string name, std::string fname, std::string path=default_path) :
 		name_(name),
 		path_(path),
 		fname_(fname),
 		is_loaded_(false),
-		is_playing_(false){}
+		is_playing_(false),
+		sound_(nullptr){}
 
 	bool play();
 
