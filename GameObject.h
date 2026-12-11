@@ -236,7 +236,8 @@ public:
 		physics_on_(false),
 		hitbox(nullptr),
 		position_display_(nullptr),
-		graphics_(nullptr){
+		graphics_(nullptr),
+		hidden_(false){
 	}
 
 	~GameObject() {
