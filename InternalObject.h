@@ -378,16 +378,18 @@ public:
 		if (InternalObject::controller_id_ != -1) {
 			GLFWgamepadstate gamepad_state;
 			glfwGetGamepadState(InternalObject::controller_id_, &gamepad_state);
+			auto controller_members = input_members_.controller_callback_members_;
 			for (int button : all_controller_buttons_) { //calls in button major order
 				if (gamepad_state.buttons[button] && !last_gamepad_state_.buttons[button]) {
 					//rising press
-					for (InternalObject* obj : input_members_.controller_callback_members_) {
+
+					for (InternalObject* obj : controller_members) {
 						obj->onControllerButtonPress(button);
 					}
 
 				}
 				else if (!gamepad_state.buttons[button] && last_gamepad_state_.buttons[button]) {
-					for (InternalObject* obj : input_members_.controller_callback_members_) {
+					for (InternalObject* obj : controller_members) {
 						obj->onControllerButtonRelease(button);
 					}
 				}
@@ -395,7 +397,7 @@ public:
 			if (gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_TRIGGER] != last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_LEFT_TRIGGER]) {//change detected
 				float z = gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_TRIGGER];
 				float dz = gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_TRIGGER] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_LEFT_TRIGGER];
-				for (InternalObject* obj : input_members_.controller_callback_members_) {
+				for (InternalObject* obj : controller_members) {
 					obj->onControllerLeftTriggerMove(z,dz);
 				}
 
@@ -403,7 +405,7 @@ public:
 			if (gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER] != last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER]) {//change detected
 				float z = gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER];
 				float dz = gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER];
-				for (InternalObject* obj : input_members_.controller_callback_members_) {
+				for (InternalObject* obj : controller_members) {
 					obj->onControllerRightTriggerMove(z, dz);
 				}
 
@@ -414,7 +416,7 @@ public:
 				float dx = gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_X] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_LEFT_X];
 				float y = gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_Y];
 				float dy = gamepad_state.axes[GLFW_GAMEPAD_AXIS_LEFT_Y] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_LEFT_Y];
-				for (InternalObject* obj : input_members_.controller_callback_members_) {
+				for (InternalObject* obj : controller_members) {
 					obj->onControllerLeftStickMove(x,y,dx,dy);
 				}
 
@@ -425,7 +427,7 @@ public:
 				float dx = gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_X] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_RIGHT_X];
 				float y = gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_Y];
 				float dy = gamepad_state.axes[GLFW_GAMEPAD_AXIS_RIGHT_Y] - last_gamepad_state_.axes[GLFW_GAMEPAD_AXIS_RIGHT_Y];
-				for (InternalObject* obj : input_members_.controller_callback_members_) {
+				for (InternalObject* obj : controller_members) {
 					obj->onControllerRightStickMove(x, y, dx, dy);
 				}
 

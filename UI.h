@@ -682,7 +682,7 @@ class UIIterator : public GameObject{
 			auto current = this_->target_iterator_;
 			auto next = this_->iterable_->begin();
 			next++;
-			this_->target_iterator_ == this_->iterable_->begin();
+			this_->target_iterator_ = this_->iterable_->begin();
 			while(next != current){
 				next++;
 				this_->target_iterator_++;
